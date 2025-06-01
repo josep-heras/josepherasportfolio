@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Tot document comença així -->
+<html lang="ca">
+  <!-- Reconeix l'idioma, en aquest cas el CATALÀ -->
+  <head>
+    <!-- INICI HEAD-->
+    <meta charset="UTF-8/" />
+    <!--  Reconeix els accents, ç l·l, etc... -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Per Internet Explorer -->
+    <meta name="viewport" content="width=device-width, initial scale=1.0" />
+    <!-- Ajusta la pàgina a qualsevol dispositiu -->
+    <meta name="description" content="Worl Web" />
+    <!-- Els navegadors ho utilitzen per posicionar la pàgina  -->
+    <meta name="author" content="Josep Heras" />
+    <!-- Conté informació de l'autor de la pàgina  -->
+
+    <title>Josep Heras { } Contacte</title>
+    <!-- El tìtol que té la nostre pàgina -->
+
+    <link rel="shortcut icon" href="img/logo2.png" type="image/x-icon" />
+    <!-- Insereix la icona  -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.min.css"
+    />
+    <link rel="stylesheet" href="css/estils.css" />
+    <!-- Insereix estils css , aquest sempre és l'últim -->
+  </head>
+  <!-- FI HEAD -->
+  <!-- ====================================================================
+  ============================================================= -->
+  <body>
+    <!-- INICI BODY -->
+    <div class="container">
+      <header>
+        <a href="index.html" class="logo">Josep { }</a>
+        <nav class="navbar">
+          <a
+            href="https://josepherasweb.netlify.app"
+            class="active"
+            target="_blank"
+            >Web</a
+          >
+          <a href="https://josepherascv.netlify.app" target="_blank">C.V.</a>
+          <a href="https://josepherascard.netlify.app" target="_blank">Card</a>
+          <a href="contacte.html" target="_blank">Contact</a>
+        </nav>
+      </header>
+      <section class="home">
+        <form class="home-detail">
+          <h1>Formulari de contacte</h1>
+          <!-- simple inputs-->
+          <fieldset>
+            <legend class="legend">INFORMACIÓ BÀSICA</legend>
+            <div class="form_input">
+              <label
+                >Nom i cognom
+                <input
+                  type="text"
+                  id="label_1"
+                  placeholder="El teu nom i cognom"
+                />
+              </label>
+            </div>
+            <div class="form_input">
+              <label
+                >Email
+                <input
+                  type="email"
+                  id="label_2"
+                  placeholder="exemple@correu.com"
+                />
+              </label>
+            </div>
+            <div class="form_input">
+              <label
+                >Assumpte
+                <input type="text" id="label_3" placeholder="Què necessites?" />
+              </label>
+            </div>
+          </fieldset>
+          <!-- selectt i options-->
+          <div class="form_input">
+            <label for=""
+              >Tipus d'usuari
+              <select name="type_of_user" id="">
+                <option value="user1">BTT</option>
+                <option value="user2">ROAD</option>
+                <option value="user3">GRAVEL</option>
+              </select>
+            </label>
+          </div>
+          <!-- datalist i options-->
+          <div class="form_input">
+            <label
+              >Com ens has conegut?
+              <input list="referente" name="referente" />
+              <datalist id="referente" name="type_of_user">
+                <option value="Web"></option>
+                <option value="XX SS"></option>
+                <option value="Un amic"></option>
+                <option value="Per casualitt"></option>
+              </datalist>
+            </label>
+          </div>
+          <!-- textarea -->
+          <div class="form_input">
+            <label> Missatge </label>
+            <br />
+            <!-- No deixar mai espais entre l'obertura i tancament del textarea, del contrari no funcionarà correctament-->
+            <textarea
+              rows="3"
+              cols="53"
+              maxlength="40"
+              placeholder="Deixa el teu missatge..."
+            ></textarea>
+            <div class="form_input">
+              <label
+                >Accepto els
+                <a href="termes.html" class="terms" target="blank">
+                  termes i les condicions
+                </a>
+              </label>
+              <input type="checkbox" class="checkbox" />
+            </div>
+          </div>
+          <div class="enviar">
+            <button class="btn">Enviar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <footer>
+      <!-- Inici Footer -->
+      <p class="link">
+        <a class="link" href="termes.html" target="_blank">Termes legals</a>
+      </p>
+      <p class="footer-paragraf">
+        <b>Josep HERAS &copy; 2025</b> &middot; josepherasalsina@gmail.com
+        &middot; Última revisió maig 2025 &middot;
+        <b>Tots els drets reservats.</b>
+      </p>
+    </footer>
+    <!-- Fi Footer -->
+  </body>
+</html>
