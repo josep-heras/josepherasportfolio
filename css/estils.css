@@ -1,195 +1,147 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap");
 
 :root {
-  --bg-color: #1b3579;
-  --secondary-theme-color: #081f5c;
   --text-color: #ededed;
   --secondary-color: #00abf0;
   --secondary-text-color: #081b29;
   --terms-color: #00abf0;
-  --footer-color: #081b29;
   --footer-text: #c2bdbd;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
 
 body {
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 4vw, 50px) clamp(10px, 5%, 80px) 0;
+  background: #12030c url(../img/background_1.jpg) no-repeat center / cover;
+}
+
+/* Fons fix sense deformar-se, també a iPhone */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background: url(../img/background_1.jpg) no-repeat center / cover;
-  padding: 50px 5%;
 }
 
 .container {
-  position: relative;
-  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   background: rgba(255, 255, 255, 0.1);
   border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 30px;
+  border-radius: clamp(18px, 3vw, 30px);
+  -webkit-backdrop-filter: blur(30px);
   backdrop-filter: blur(30px);
 }
 
 header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 25px 5%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  z-index: 100;
+  gap: 12px;
+  padding: 25px 5%;
 }
 
-.logo {
-  font-family: "Anton", sans-serif;
-  font-size: 25px;
-  color: var(--text-color);
-  text-decoration: none;
-  font-weight: 600;
-}
+.logo { font-family: "Anton", sans-serif; font-size: 25px; color: var(--text-color); text-decoration: none; }
+
+.navbar { display: flex; flex-wrap: wrap; gap: 8px clamp(18px, 3vw, 35px); }
 
 .navbar a {
-  font-size: 18px;
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 500;
   color: var(--text-color);
   text-decoration: none;
-  font-weight: 500;
-  margin-left: 35px;
   border-bottom: 2px solid transparent;
 }
 
-.navbar a:hover,
-.navbar a.active {
-  border-color: var(--text-color);
-}
+.navbar a:hover, .navbar a.active { border-color: var(--text-color); }
 
 .home {
+  flex: 1;
   display: flex;
   align-items: center;
-  height: 100%;
-  gap: 50px;
-  padding: 50px 5% 0;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 60px);
+  padding: 20px 5% 40px;
   color: var(--text-color);
 }
 
-.home-detail h1 {
-  font-size: 55px;
-  line-height: 1;
-}
+.home-detail { flex: 1; min-width: 0; max-width: 720px; }
+.home-detail h1 { font-size: clamp(34px, 5vw, 55px); line-height: 1.1; }
+.home-detail h2 { font-size: clamp(22px, 3vw, 30px); }
+.home-detail p { margin: 10px 0 20px; }
 
-.home-detail h2 {
-  font-size: 30px;
-}
-
-.home-detail p {
-  margin: 10px 0 20px;
-}
-
-.home-detail .social {
-  display: flex;
-  align-items: center;
-}
-
-.btn {
-  display: inline-block;
-  padding: 10px 30px;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--secondary-color);
-  border: 2px solid var(--text-color);
-  border-radius: 40px;
-  box-shadow: 0 0 10px var(--text-color);
-  color: var(--secondary-text-color);
-  text-decoration: none;
-  margin: 0 8px;
-  font-weight: 500;
-  transition: 0.5s;
-}
-
-.btn:hover {
-  background: transparent;
-  box-shadow: none;
-  color: var(--text-color);
-}
-
-.home-detail .social {
-  margin-left: 20px;
-}
-
-.home-detail .social a {
-  display: inline-flex;
-  padding: 8px;
-  border: 2px solid var(--text-color);
-  font-size: 20px;
-  color: var(--text-color);
-  text-decoration: none;
-  margin: 0 8px;
-  transition: 0.5s;
-}
-
-.home-detail .social a:hover {
-  background: transparent;
-  box-shadow: 0 0 10px var(--text-color);
-  color: var(--text-color);
-}
-
-.home-img .img-box {
-  position: relative;
-  width: 28vw;
-  height: 28vw;
+.img-box {
+  width: clamp(200px, 30vw, 440px);
+  aspect-ratio: 1;
   border: 2px solid var(--text-color);
   border-radius: 50%;
   box-shadow: 0 0 20px var(--text-color);
   overflow: hidden;
 }
 
-.home-img .img-box img {
-  position: absolute;
-  left: 6px;
+.img-box img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 30px;
+  background: var(--secondary-color);
+  border: 2px solid var(--text-color);
+  border-radius: 40px;
+  box-shadow: 0 0 10px var(--text-color);
+  color: var(--secondary-text-color);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.btn:hover { background: transparent; box-shadow: none; color: var(--text-color); }
+
+/* Formulari */
+fieldset { border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 10px; padding: 6px 14px; min-width: 0; }
+.legend { padding: 0 8px; }
+.form_input { margin: 14px 0; }
+.form_input label { display: block; }
+
+input:not([type="checkbox"]), select, textarea {
   display: block;
   width: 100%;
-  object-fit: cover;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #081b29;
+  font-size: 16px; /* evita el zoom automàtic a iPhone */
 }
 
-.legend {
-  padding: 0 8px 0 8px;
-}
+textarea { resize: vertical; }
+.form_input .accept { display: flex; gap: 10px; align-items: flex-start; }
+.accept input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+.hidden { display: none; }
+.terms { color: var(--terms-color); }
 
-.form_input {
-  margin: 15px;
-}
+.home-content { max-width: 800px; }
+.home-content h1 { font-size: clamp(26px, 4vw, 42px); line-height: 1.2; margin-bottom: 20px; }
+.home-content h2 { font-size: clamp(18px, 2.5vw, 24px); }
 
-#label_1 {
-  width: 401px;
-}
+footer { color: var(--footer-text); text-align: center; padding: 15px 0; font-size: 14px; overflow-wrap: anywhere; }
+.link { color: var(--footer-text); font-weight: 500; }
 
-#label_2 {
-  width: 478px;
-}
-
-#label_3 {
-  width: 440px;
-}
-
-.terms {
-  color: var(--terms-color);
-}
-
-footer {
-  background: transparent;
-  color: var(--footer-text);
-  text-align: center;
-  margin: 15px;
-}
-
-.link {
-  text-decoration: none;
-  color: var(--footer-text);
-  font-weight: 500;
-  margin: 0 25px;
+/* Tauleta vertical i mòbil: una sola columna */
+@media (max-width: 800px) {
+  header { justify-content: center; }
+  .home { flex-direction: column; }
+  .home-detail, .home-content { width: 100%; flex: none; }
+  .home-img { order: -1; }
+  .img-box { width: min(65vw, 320px); }
+  .home:not(:has(form)) .home-detail { text-align: center; }
 }

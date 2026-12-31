@@ -1,14 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- Tot document comença així -->
 <html lang="ca">
   <!-- Reconeix l'idioma, en aquest cas el CATALÀ -->
   <head>
     <!-- INICI HEAD-->
-    <meta charset="UTF-8/" />
+    <meta charset="UTF-8" />
     <!--  Reconeix els accents, ç l·l, etc... -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <!-- Per Internet Explorer -->
-    <meta name="viewport" content="width=device-width, initial scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Ajusta la pàgina a qualsevol dispositiu -->
     <meta name="description" content="Worl Web" />
     <!-- Els navegadors ho utilitzen per posicionar la pàgina  -->
@@ -44,13 +44,28 @@
           >
           <a href="https://josepherascv.netlify.app" target="_blank">C.V.</a>
           <a href="https://josepherascard.netlify.app" target="_blank">Card</a>
-          <a href="contacte.html" target="_blank">Contact</a>
+          <a href="contacte.html">Contact</a>
         </nav>
       </header>
       <section class="home">
-        <form class="home-detail">
+        <form
+          class="home-detail"
+          name="contacte"
+          method="POST"
+          action="/gracies.html"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+        >
+          <input type="hidden" name="form-name" value="contacte" />
+          <input
+            type="hidden"
+            name="subject"
+            value="Nou missatge des de la web"
+          />
+          <p class="hidden">
+            <label>No omplir: <input name="bot-field" /></label>
+          </p>
           <h1>Formulari de contacte</h1>
-          <!-- simple inputs-->
           <fieldset>
             <legend class="legend">INFORMACIÓ BÀSICA</legend>
             <div class="form_input">
@@ -58,8 +73,10 @@
                 >Nom i cognom
                 <input
                   type="text"
-                  id="label_1"
+                  name="nom"
                   placeholder="El teu nom i cognom"
+                  autocomplete="name"
+                  required
                 />
               </label>
             </div>
@@ -68,77 +85,82 @@
                 >Email
                 <input
                   type="email"
-                  id="label_2"
+                  name="email"
                   placeholder="exemple@correu.com"
+                  autocomplete="email"
+                  required
                 />
               </label>
             </div>
             <div class="form_input">
               <label
                 >Assumpte
-                <input type="text" id="label_3" placeholder="Què necessites?" />
+                <input
+                  type="text"
+                  name="assumpte"
+                  placeholder="Què necessites?"
+                  required
+                />
               </label>
             </div>
           </fieldset>
-          <!-- selectt i options-->
           <div class="form_input">
-            <label for=""
+            <label
               >Tipus d'usuari
-              <select name="type_of_user" id="">
-                <option value="user1">BTT</option>
-                <option value="user2">ROAD</option>
-                <option value="user3">GRAVEL</option>
+              <select name="tipus_usuari">
+                <option>BTT</option>
+                <option>ROAD</option>
+                <option>GRAVEL</option>
               </select>
             </label>
           </div>
-          <!-- datalist i options-->
           <div class="form_input">
             <label
               >Com ens has conegut?
-              <input list="referente" name="referente" />
-              <datalist id="referente" name="type_of_user">
+              <input list="referents" name="referent" />
+              <datalist id="referents">
                 <option value="Web"></option>
                 <option value="XX SS"></option>
                 <option value="Un amic"></option>
-                <option value="Per casualitt"></option>
+                <option value="Per casualitat"></option>
               </datalist>
             </label>
           </div>
-          <!-- textarea -->
           <div class="form_input">
-            <label> Missatge </label>
-            <br />
-            <!-- No deixar mai espais entre l'obertura i tancament del textarea, del contrari no funcionarà correctament-->
-            <textarea
-              rows="3"
-              cols="53"
-              maxlength="40"
-              placeholder="Deixa el teu missatge..."
-            ></textarea>
-            <div class="form_input">
-              <label
+            <label
+              >Missatge
+              <textarea
+                name="missatge"
+                rows="4"
+                maxlength="1000"
+                placeholder="Deixa el teu missatge..."
+                required
+              ></textarea>
+            </label>
+          </div>
+          <div class="form_input">
+            <label class="accept">
+              <input type="checkbox" name="accepta_termes" required />
+              <span
                 >Accepto els
-                <a href="termes.html" class="terms" target="blank">
-                  termes i les condicions
-                </a>
-              </label>
-              <input type="checkbox" class="checkbox" />
-            </div>
+                <a href="termes.html" class="terms" target="_blank"
+                  >termes i les condicions</a
+                ></span
+              >
+            </label>
           </div>
-          <div class="enviar">
-            <button class="btn">Enviar</button>
-          </div>
+          <button type="submit" class="btn">Enviar</button>
         </form>
       </section>
     </div>
     <footer>
       <!-- Inici Footer -->
       <p class="link">
-        <a class="link" href="termes.html" target="_blank">Termes legals</a>
+        <a class="link" href="termes.html">Termes legals</a>
       </p>
       <p class="footer-paragraf">
         <b>Josep HERAS &copy; 2025</b> &middot; josepherasalsina@gmail.com
-        &middot; Última revisió maig 2025 &middot;
+        &middot; Última revisió gener 2027 &middot;
         <b>Tots els drets reservats.</b>
       </p>
     </footer>
